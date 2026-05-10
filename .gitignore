@@ -1,0 +1,37 @@
+# Build artifacts and data
+artifacts/
+data/parquet/
+data/binance/
+lightning_logs/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.python-version
+python/vcore.egg-info/
+
+# Rust
+target/
+Cargo.lock
+
+# OS and editor files
+.DS_Store
+*.swp
+*~
+.vscode/settings.json
+.idea/
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log

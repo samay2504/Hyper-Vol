@@ -1,0 +1,52 @@
+[source]
+kind = "binance"
+path = "data/binance/BTCUSDT/202401/BTCUSDT-1m-2024-01.csv"
+file_format = "csv"
+
+[data]
+timestamp_column = "timestamp"
+target_column = "realized_vol"
+target_window = 30
+target_annualization = 252.0
+train_fraction = 0.7
+val_fraction = 0.15
+test_fraction = 0.15
+sequence_length = 32
+horizon = 1
+
+[features]
+return_lags = [1, 2, 5]
+volatility_windows = [5, 10, 21]
+annualization = 252.0
+
+[model]
+input_dim = 15
+hidden_channels = 16
+num_levels = 2
+kernel_size = 3
+dropout = 0.0
+
+[training]
+batch_size = 32
+learning_rate = 0.001
+weight_decay = 0.0001
+max_epochs = 1
+patience = 0
+seed = 42
+precision = "32-true"
+
+[risk]
+target_vol = 0.10
+min_weight = 0.0
+max_weight = 2.0
+rounding_decimals = 4
+kelly_fraction = 1.0
+
+[walk_forward]
+enabled = true
+initial_train_fraction = 0.5
+validation_fraction = 0.15
+test_fraction = 0.15
+step_fraction = 0.15
+max_folds = 2
+min_train_rows = 256
